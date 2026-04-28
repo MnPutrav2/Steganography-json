@@ -8,11 +8,11 @@ def encode(payload, input, output):
     json_string = json.dumps(data)
     Steganography.encode(input, json_string, output)
 
-def decode(output):
+def decode(output, file):
     payload = Steganography.decode(output)
     data = json.loads(payload)
 
-    with open("out.json", "w") as file:
+    with open(file, "w") as file:
         json_string = json.dumps(data, indent=4)
         file.write(json_string)
 
@@ -28,7 +28,8 @@ match ty:
 
     case "g":
         output = input("Input path image : ")
-        decode(output)
+        file = input("Input target path output : ")
+        decode(output, file)
 
     case _:
         print("Invalid command")
